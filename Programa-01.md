@@ -4,7 +4,7 @@ Se realizaron las siguientes actividades
 * COnfiguracion de Git
 * COnectar con Github
 
-'''
+```
 Git Commit
-'''
+```
 Todo salió bien

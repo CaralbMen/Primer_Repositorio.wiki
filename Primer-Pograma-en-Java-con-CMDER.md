@@ -32,8 +32,10 @@ Se abrirá el modo vim. Para realizar diferentes acciones, hay diferentes comand
 
 4. esc <- Para salir del modo instertar y ponerse en la consola.
 
-**3.- Una vez ya creado el archivo, toca compilar y ejecutar**
+**3.- Una vez ya creado el archivo, toca comprobar la sintaxis, compilar y ejecutar**
 
+     cat programa.java //Para comprobar (mostrará el contenido del archivo)
+    
+     javac programa.java //Para compilar
 
-
-   
+     java programa //Para ejecutar (Se pone sin la extensión)   

@@ -4,11 +4,11 @@
 
      ssh-keygen -t ed25519 -C "CorreoDeLaCuenta@host.dominio"
 
-Luego hará una pregunta de confirmación, escribimos "yes" para continuar. Esto generará dos archivos: ed25519 y ed25519.pub
+Luego hará una pregunta de confirmación, escribimos "yes" para continuar. Esto generará dos archivos: id_ed25519 e id_ed25519.pub
 
 Se debe abrir el .pub con cat
  
-    cat ed 25519.pub
+    cat ed id_25519.pub
 
 Y esto mostrará la llave. Se debe copiar desde "ssh key" hasta donde termina el correo eletrónico.
 
@@ -28,4 +28,39 @@ Para conectar Git a GitHub, necesitamos generar una key en github.
 
 6.- Pegar la clave que se copió de git.
 
-**3. Desde Git, se debe comenzar un agente para la comunicación.**
+**3. Comenzar un agente de comunicación desde Git**
+
+     eval "$(ssh-agent -s)"
+
+Luego, añadir la key que se generó
+
+     ssh-add ~/.ssh/id_25519.pub  //Es importante que sea el .pub (público)
+
+**4. Comprobar la conexión**
+
+     ssh -T git@github.com //Si esto retorna "Succesfull" todo salió bien.
+
+**Para exportar cambios que se realizaron**
+
+     git push -u origin main
+
+**Para verificar que estemos al día**
+
+     git push
+
+     git pull
+
+**Generalmente se siguen los siguientes pasos cada que se entra a trabajar en este repositorio**
+
+1. git status -s //Para ver los archivos
+
+2. git add. //Cambiar el modo a "modificar"
+
+3. git status -s //Se vuelve a hacer para verificar que los archivos se hayan cambiado de modo (se pone una letra en el nombre del archivo
+
+4. git commit -m "Descripción de lo que se hizo"
+
+5. git push 
+
+6. git pull //Deben devolver que todo está al día
+
